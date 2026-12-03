@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Northstar — Discover Your Next Favorite Tech</title>
+  <style>
+    :root {
+      --forest:#173f32; --forest2:#245846; --sage:#dce9df;
+      --cream:#f7f5ed; --paper:#fffefa; --gold:#c5a45b;
+      --ink:#20352d; --muted:#718078; --line:#e5e8df;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--cream); color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    header { background:var(--forest); color:white; padding:18px max(5vw,22px); display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    .brand { font-family:Georgia,serif; font-size:29px; letter-spacing:.4px; font-weight:bold; }
+    .brand span { color:#d9c58f; }
+    nav { display:flex; gap:8px; flex-wrap:wrap; }
+    nav button { background:transparent; color:#e8eee9; border:0; padding:10px 13px; border-radius:20px; cursor:pointer; font-size:14px; }
+    nav button.active, nav button:hover { background:#ffffff20; color:white; }
+    main { max-width:1120px; margin:auto; padding:42px 22px 70px; }
+    .hero { background:linear-gradient(120deg,#e7eee5,#f8f5e9); border:1px solid #dfe7dc; border-radius:24px; padding:38px; display:grid; grid-template-columns:1.5fr 1fr; gap:24px; align-items:center; }
+    .eyebrow { color:var(--forest2); font-size:12px; text-transform:uppercase; letter-spacing:2px; font-weight:800; }
+    h1 { font: bold clamp(34px,5vw,54px)/1.06 Georgia,serif; color:var(--forest); margin:12px 0; }
+    h2 { font: bold 29px Georgia,serif; color:var(--forest); margin:0 0 8px; }
+    p { line-height:1.6; color:var(--muted); }
+    .hero p { max-width:570px; font-size:16px; }
+    .star { text-align:center; font-size:110px; color:var(--gold); text-shadow:0 8px 25px #9d875033; }
+    .searchbar { display:flex; gap:10px; margin:24px 0 30px; }
+    input,select,textarea { font:inherit; border:1px solid var(--line); border-radius:12px; padding:13px 15px; background:white; color:var(--ink); min-width:0; }
+    input:focus,select:focus,textarea:focus { outline:2px solid #9db9a4; border-color:transparent; }
+    .searchbar input { flex:1; }
+    .btn { border:0; border-radius:12px; padding:12px 17px; background:var(--forest); color:white; font-weight:700; cursor:pointer; }
+    .btn:hover { background:var(--forest2); }
+    .btn.secondary { background:var(--sage); color:var(--forest); }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:16px; margin:34px 0 16px; }
+    .filters { display:flex; gap:8px; flex-wrap:wrap; margin:16px 0 20px; }
+    .chip { border:1px solid #d9e2d9; background:var(--paper); border-radius:22px; padding:8px 13px; color:var(--forest); cursor:pointer; }
+    .chip.active { background:var(--forest); color:white; border-color:var(--forest); }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .card { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:19px; box-shadow:0 5px 18px #20352d08; }
+    .product-icon { height:112px; border-radius:13px; background:linear-gradient(135deg,#e5eee5,#f4efdf); display:grid; place-items:center; font-size:48px; margin-bottom:15px; }
+    .tag { display:inline-block; color:var(--forest2); background:#eaf1e9; border-radius:20px; padding:5px 9px; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.6px; }
+    .card h3 { margin:10px 0 5px; color:var(--forest); font-size:18px; }
+    .card p { font-size:13px; min-height:42px; margin:5px 0 14px; }
+    .price { font-weight:800; color:var(--ink); margin-bottom:13px; }
+    .muted-note { font-size:12px; color:var(--muted); }
+    .panel { display:none; }
+    .panel.active { display:block; }
+    .agent-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; margin-top:22px; }
+    .agent { background:var(--paper); border:1px solid var(--line); padding:22px; border-radius:18px; }
+    .agent .symbol { font-size:27px; }
+    .agent h3 { color:var(--forest); margin:10px 0 4px; }
+    .game-controls { display:flex; gap:10px; flex-wrap:wrap; margin:18px 0; }
+    .guide { background:#eef2e9; border-radius:18px; padding:24px; margin-top:20px; }
+    footer { background:var(--forest); color:#dce8df; padding:25px 22px; text-align:center; font-size:12px; }
+    .modal { display:none; position:fixed; inset:0; background:#10251dcc; z-index:5; padding:20px; place-items:center; }
+    .modal.open { display:grid; }
+    .modal-box { max-width:520px; width:100%; background:var(--paper); padding:26px; border-radius:20px; }
+    .modal-box h2 { margin-top:12px; }
+    @media(max-width:760px) { .hero { grid-template-columns:1fr; padding:27px; } .star { display:none; } .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:520px) { header { align-items:flex-start; } .grid,.agent-grid { grid-template-columns:1fr; } .searchbar { flex-direction:column; } main { padding-top:25px; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">North<span>star</span></div>
+  <nav aria-label="Main navigation">
+    <button class="active" data-page="discover">Discover</button>
+    <button data-page="games">Games</button>
+    <button data-page="agents">AI Agents</button>
+    <button data-page="parents">Parent Guide</button>
+  </nav>
+</header>
+<main>
+  <section id="discover" class="panel active">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Find what inspires you</div>
+        <h1>Technology worth<br>getting curious about.</h1>
+        <p>Explore phones, laptops, gaming PCs, and consoles. Learn what makes each one different and find the details that matter.</p>
+        <button class="btn" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Explore technology ↓</button>
+      </div>
+      <div class="star" aria-hidden="true">✦</div>
+    </div>
+    <div class="searchbar">
+      <input id="productSearch" type="search" placeholder="Search phones, laptops, consoles..." aria-label="Search products">
+      <button class="btn" onclick="renderProducts()">Search</button>
+    </div>
+    <div class="section-head" id="catalog"><div><div class="eyebrow">The collection</div><h2>Explore technology</h2></div><span class="muted-note">Sample catalog</span></div>
+    <div class="filters" id="productFilters">
+      <button class="chip active" data-category="All">All</button>
+      <button class="chip" data-category="Phones">Phones</button>
+      <button class="chip" data-category="Laptops">Laptops</button>
+      <button class="chip" data-category="Gaming PCs">Gaming PCs</button>
+      <button class="chip" data-category="Consoles">Consoles</button>
+    </div>
+    <div class="grid" id="products"></div>
+  </section>
+
+  <section id="games" class="panel">
+    <div class="eyebrow">Play something new</div><h1>Find your next game.</h1>
+    <p>Explore games by platform, genre, and age rating.</p>
+    <div class="game-controls">
+      <input id="gameSearch" type="search" placeholder="Search games..." aria-label="Search games">
+      <select id="platformFilter"><option value="All">All platforms</option><option>PC</option><option>PlayStation</option><option>Xbox</option><option>Nintendo Switch</option></select>
+      <select id="genreFilter"><option value="All">All genres</option><option>Adventure</option><option>Platformer</option><option>RPG</option><option>Racing</option></select>
+      <select id="ratingFilter"><option value="All">All ratings</option><option>E</option><option>E10+</option><option>T</option><option>M</option></select>
+    </div>
+    <div class="grid" id="gamesGrid"></div>
+  </section>
+
+  <section id="agents" class="panel">
+    <div class="eyebrow">A little help goes a long way</div><h1>Meet the Northstar agents.</h1>
+    <p>Four helpful ways to explore technology and understand your options.</p>
+    <div class="agent-grid">
+      <article class="agent"><div class="symbol">⌕</div><h3>Product Finder</h3><p>Turn a description of what you need into a focused product search.</p></article>
+      <article class="agent"><div class="symbol">⇄</div><h3>Product Comparison</h3><p>Understand the important differences between two products in plain language.</p></article>
+      <article class="agent"><div class="symbol">✧</div><h3>Recommendation</h3><p>Explore options based on your interests, needs, and budget.</p></article>
+      <article class="agent"><div class="symbol">▤</div><h3>Parent Presentation</h3><p>Prepare a clear explanation of a product, its features, price range, and alternatives.</p></article>
+    </div>
+    <div class="guide"><strong>Coming next:</strong> These are currently concept previews. Connecting a secure backend and AI service will make them interactive.</div>
+  </section>
+
+  <section id="parents" class="panel">
+    <div class="eyebrow">A clearer conversation</div><h1>Technology, explained.</h1>
+    <p>Northstar helps young people understand what they're interested in and communicate that interest clearly with their families.</p>
+    <div class="guide"><h2>What should a product explanation include?</h2><p><strong>What it is:</strong> The exact product and model.</p><p><strong>What it does:</strong> The features that matter and what they mean.</p><p><strong>Why it fits:</strong> How it supports a hobby, schoolwork, or another interest.</p><p><strong>Other options:</strong> Alternatives, trade-offs, and things to consider together.</p></div>
+  </section>
+</main>
+<footer>Northstar · Explore thoughtfully. Choose together.<br><span>Prototype catalog only. Prices and product details are examples, not live offers.</span></footer>
+
+<div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box"><button class="btn secondary" style="float:right" onclick="closeModal()">Close</button><div id="modalTag" class="tag"></div><h2 id="modalTitle"></h2><p id="modalDescription"></p><div id="modalPrice" class="price"></div><p class="muted-note">Example information only. Verify specifications, availability, and current prices with the retailer or manufacturer.</p></div>
+</div>
+<script>
+const products = [
+  {name:"iPhone 16",category:"Phones",icon:"📱",price:"Example price: $799",description:"A modern smartphone with a high-quality camera, fast performance, and a long software support life."},
+  {name:"Samsung Galaxy S25",category:"Phones",icon:"📱",price:"Example price: $799",description:"A flagship Android phone with a bright display, versatile cameras, and Galaxy AI features."},
+  {name:"Google Pixel 10",category:"Phones",icon:"📱",price:"Example price: $799",description:"A Google phone known for computational photography and a clean Android experience."},
+  {name:"MacBook Air",category:"Laptops",icon:"💻",price:"Example price: $999",description:"A lightweight laptop suited to schoolwork, everyday tasks, and creative projects."},
+  {name:"Surface Laptop",category:"Laptops",icon:"💻",price:"Example price: $999",description:"A Windows laptop with a premium design, touchscreen options, and productivity features."},
+  {name:"Chromebook Plus",category:"Laptops",icon:"💻",price:"Example price: $399",description:"A laptop designed around ChromeOS, web apps, and everyday school tasks."},
+  {name:"Gaming Desktop PC",category:"Gaming PCs",icon:"🖥️",price:"Example price: $1,199",description:"A sample prebuilt gaming desktop. Real performance depends on its exact CPU and graphics card."},
+  {name:"PlayStation 5",category:"Consoles",icon:"🎮",price:"Example price: $499",description:"A home gaming console with a large library of current-generation games."},
+  {name:"Nintendo Switch 2",category:"Consoles",icon:"🎮",price:"Example price: $449",description:"A hybrid Nintendo console designed for both handheld and TV play."},
+  {name:"Xbox Series X",category:"Consoles",icon:"🎮",price:"Example price: $499",description:"A powerful Xbox console with access to a broad game library and subscription options."}
+];
+const games = [
+  {name:"Minecraft",genre:"Adventure",platform:"PC",rating:"E10+",description:"Build, explore, and create in a world made of blocks."},
+  {name:"The Legend of Zelda: Tears of the Kingdom",genre:"Adventure",platform:"Nintendo Switch",rating:"E10+",description:"Explore a vast fantasy world and solve creative puzzles."},
+  {name:"Forza Horizon 5",genre:"Racing",platform:"Xbox",rating:"E",description:"An open-world racing game set across a colorful landscape."},
+  {name:"Astro Bot",genre:"Platformer",platform:"PlayStation",rating:"E10+",description:"A cheerful platforming adventure full of creative levels."},
+  {name:"Stardew Valley",genre:"RPG",platform:"PC",rating:"E10+",description:"Build a farm, meet neighbors, and explore at your own pace."},
+  {name:"Rocket League",genre:"Racing",platform:"PlayStation",rating:"E",description:"A fast-paced game that combines cars and soccer."}
+];
+let category="All";
+function renderProducts(){
+  const q=document.getElementById("productSearch").value.toLowerCase();
+  const list=products.filter(p=>(category==="All"||p.category===category)&&(p.name+" "+p.category+" "+p.description).toLowerCase().includes(q));
+  document.getElementById("products").innerHTML=list.length?list.map((p,i)=>`<article class="card"><div class="product-icon">${p.icon}</div><span class="tag">${p.category}</span><h3>${p.name}</h3><p>${p.description}</p><div class="price">${p.price}</div><button class="btn secondary" onclick="showProduct(${products.indexOf(p)})">View details</button></article>`).join(""):'<p>No matching products found. Try another search.</p>';
+}
+function showProduct(i){const p=products[i];document.getElementById("modalTag").textContent=p.category;document.getElementById("modalTitle").textContent=p.name;document.getElementById("modalDescription").textContent=p.description;document.getElementById("modalPrice").textContent=p.price;document.getElementById("detailModal").classList.add("open");}
+function closeModal(){document.getElementById("detailModal").classList.remove("open");}
+function renderGames(){
+ const q=document.getElementById("gameSearch").value.toLowerCase(),p=document.getElementById("platformFilter").value,g=document.getElementById("genreFilter").value,r=document.getElementById("ratingFilter").value;
+ const list=games.filter(x=>(x.name+" "+x.description).toLowerCase().includes(q)&&(p==="All"||x.platform===p)&&(g==="All"||x.genre===g)&&(r==="All"||x.rating===r));
+ document.getElementById("gamesGrid").innerHTML=list.length?list.map(x=>`<article class="card"><span class="tag">${x.rating} · ${x.genre}</span><h3>${x.name}</h3><p>${x.description}</p><div class="muted-note">${x.platform}</div></article>`).join(""):'<p>No games match those filters.</p>';
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.page));window.scrollTo({top:0,behavior:"smooth"});}));
+document.querySelectorAll("#productFilters .chip").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.category;document.querySelectorAll("#productFilters .chip").forEach(x=>x.classList.toggle("active",x===b));renderProducts();}));
+document.getElementById("productSearch").addEventListener("input",renderProducts);
+["gameSearch","platformFilter","genreFilter","ratingFilter"].forEach(id=>document.getElementById(id).addEventListener("input",renderGames));
+document.getElementById("detailModal").addEventListener("click",e=>{if(e.target.id==="detailModal")closeModal();});
+renderProducts();renderGames();
+</script>
+</body>
+</html>
