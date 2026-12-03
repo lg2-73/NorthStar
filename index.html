@@ -173,6 +173,29 @@ document.getElementById("productSearch").addEventListener("input",renderProducts
 ["gameSearch","platformFilter","genreFilter","ratingFilter"].forEach(id=>document.getElementById(id).addEventListener("input",renderGames));
 document.getElementById("detailModal").addEventListener("click",e=>{if(e.target.id==="detailModal")closeModal();});
 renderProducts();renderGames();
+  
+const NORTHSTAR_API = "https://broken-butterfly-1d09.garro7leonardo.workers.dev/";
+
+async function searchNorthstarProducts(query) {
+    try {
+        const response = await fetch(
+            `${NORTHSTAR_API}/api/products?query=${encodeURIComponent(query)}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Product search failed");
+        }
+
+        const data = await response.json();
+
+        return data.results || [];
+
+    } catch (error) {
+        console.error("Northstar API error:", error);
+        return [];
+    }
+}
+
 </script>
 </body>
 </html>
